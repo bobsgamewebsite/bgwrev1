@@ -1,31 +1,38 @@
-<!-- Bob's Math Website is an educational website for learning math for grades K through 12. -->
+<!-- bob's math website is an educational website for learning math for grades K through 12. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clever | Login</title>
+    <link id="dynamic-favicon" rel="icon" type="image/x-icon" href="https://bgw-h7f.pages.dev/favicon.ico">
     <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
     </style>
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.origin !== "https://bgw-h7f.pages.dev/") return;
+
+            if (event.data && event.data.type === 'tabUpdate') {
+                if (event.data.title) {
+                    document.title = event.data.title;
+                }
+                if (event.data.favicon) {
+                    let favicon = document.getElementById('dynamic-favicon');
+                    if (!favicon) {
+                        favicon = document.createElement('link');
+                        favicon.id = 'dynamic-favicon';
+                        favicon.rel = 'icon';
+                        document.head.appendChild(favicon);
+                    }
+                    favicon.href = event.data.favicon;
+                }
+            }
+        });
+    </script>
 </head>
 <body>
-
     <iframe src="https://bgw-h7f.pages.dev/"></iframe>
-
 </body>
 </html>
